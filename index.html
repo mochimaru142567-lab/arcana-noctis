@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b1b">
+<title>Arcana Noctis — The Witch's Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#100b1b;--panel:#191225;--panel2:#21182e;
+ --gold:#c5a56a;--gold2:#e2c990;--muted:#a49aaf;
+ --text:#eee8f2;--purple:#8062a6;--line:#45344f;
+ --red:#a66c79;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 50% -20%,#39264e 0%,transparent 55%),
+ linear-gradient(180deg,#100b1b,#0d0915);
+ color:var(--text);font-family:'IBM Plex Sans Thai',sans-serif;
+ min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.shell{max-width:1250px;margin:auto;padding:0 22px}
+header{
+ position:sticky;top:0;z-index:20;
+ background:#100b1bea;backdrop-filter:blur(16px);
+ border-bottom:1px solid #4b3a4d;
+}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark{
+ width:43px;height:43px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold2);font-size:23px;
+ box-shadow:0 0 22px #c5a56a22;
+}
+.brandname{font-family:'Cinzel',serif;font-size:18px;letter-spacing:2px;color:var(--gold2)}
+.brandtag{font-size:9px;letter-spacing:3px;color:var(--muted)}
+.menu{display:flex;gap:5px;align-items:center}
+.menu button{
+ color:#c9bdce;background:none;border:0;padding:10px 12px;
+ font-size:12px;transition:.2s
+}
+.menu button:hover,.menu button.active{color:var(--gold2)}
+.menu button.active{border-bottom:1px solid var(--gold)}
+.mobile-menu{display:none}
+main{min-height:75vh;padding-bottom:100px}
+.page{display:none;animation:appear .35s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:'Cinzel',serif;letter-spacing:4px;color:var(--gold);font-size:10px}
+h1,h2,h3{font-family:'Cinzel','Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(30px,6vw,58px);line-height:1.2;margin:13px 0}
+h2{font-size:25px;color:var(--gold2);margin:0 0 10px}
+h3{font-size:18px;color:var(--gold2)}
+p{line-height:1.8}
+.muted{color:var(--muted)}
+.gold{color:var(--gold2)}
+.hero{
+ padding:85px 20px 65px;text-align:center;position:relative;
+ overflow:hidden;border-bottom:1px solid #49394b;
+}
+.hero:before,.hero:after{
+ content:"✦";position:absolute;color:#c5a56a44;font-size:65px;
+}
+.hero:before{left:12%;top:30%}
+.hero:after{right:13%;bottom:20%}
+.moon{font-size:64px;color:var(--gold2);text-shadow:0 0 40px #c5a56a66;margin-bottom:15px}
+.hero p{max-width:570px;margin:15px auto;color:#b9adbf;font-size:14px}
+.btn{
+ border:1px solid var(--gold);background:linear-gradient(135deg,#47304e,#25182f);
+ color:var(--gold2);padding:12px 21px;letter-spacing:1px;
+ transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover{background:#5a3e5d;box-shadow:0 0 25px #c5a56a22}
+.btn.secondary{background:transparent;border-color:var(--line);color:#d6cbdc}
+.btn.small{padding:8px 13px;font-size:12px}
+.btn.full{width:100%}
+.section{padding:42px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}
+.sectionhead p{margin:0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{
+ background:linear-gradient(145deg,#21182e,#171020);
+ border:1px solid var(--line);padding:22px;position:relative;
+ box-shadow:0 12px 35px #0002;
+}
+.card:after{content:"";position:absolute;inset:5px;border:1px solid #c5a56a13;pointer-events:none}
+.cardicon{font-size:30px;color:var(--gold);margin-bottom:10px}
+.card p{font-size:13px;color:var(--muted);margin:8px 0 15px}
+.card h3{margin:0}
+.feature{
+ background:linear-gradient(120deg,#2c1d39,#171020);
+ border:1px solid #735c69;padding:27px;display:flex;gap:24px;
+ align-items:center;justify-content:center;flex-wrap:wrap;
+}
+.daily-card{
+ width:120px;height:190px;border:1px solid var(--gold);
+ background:linear-gradient(160deg,#392647,#11101d);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:var(--gold2);box-shadow:0 0 30px #c5a56a22;
+}
+.daily-card .symbol{font-size:55px}
+.daily-card small{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px}
+.pagehead{padding:45px 0 25px}
+.pagehead p{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;flex:1}
+label{font-size:12px;color:var(--gold2)}
+input,select,textarea{
+ width:100%;background:#100b1b;border:1px solid #51415a;
+ color:var(--text);padding:12px 13px;outline:none;border-radius:2px;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#756a7c}
+.cardgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tarot{
+ background:linear-gradient(155deg,#2b2039,#15101e);
+ border:1px solid #55445e;padding:12px;text-align:center;
+ min-height:155px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ cursor:pointer;transition:.2s;
+}
+.tarot:hover{border-color:var(--gold);transform:translateY(-3px)}
+.tarot .symbol{font-size:35px;color:var(--gold2);margin-bottom:8px}
+.tarot .name{font-family:'Cinzel',serif;font-size:11px;color:#e6d5ae}
+.tarot .thai{font-size:10px;color:var(--muted);margin-top:4px}
+.reading-card{
+ border:1px solid var(--line);background:#1a1324;padding:18px;margin-bottom:12px;
+}
+.reading-card .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.reading-card select{max-width:170px}
+.result{white-space:pre-wrap;line-height:1.9;font-size:14px}
+.resultblock{background:#1b1426;border-left:2px solid var(--gold);padding:18px;margin:15px 0}
+.empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line)}
+footer{border-top:1px solid var(--line);padding:28px 15px;text-align:center;color:#82778c;font-size:11px;letter-spacing:1px}
+.bottomnav{display:none}
+.pill{font-size:10px;border:1px solid #69536d;color:var(--gold2);padding:4px 9px}
+@media(max-width:760px){
+ .shell{padding:0 16px}
+ .menu{display:none}
+ .mobile-menu{display:block;background:none;border:1px solid var(--line);color:var(--gold2);padding:8px 12px}
+ .mobile-menu.open+.menu{display:flex;position:absolute;top:76px;left:0;right:0;
+ background:#140e20;flex-direction:column;align-items:stretch;padding:10px 18px;border-bottom:1px solid var(--line)}
+ .mobile-menu.open+.menu button{text-align:left;padding:12px}
+ .hero{padding:58px 10px 48px}
+ .grid{grid-template-columns:1fr}
+ .grid.two{grid-template-columns:1fr}
+ .cardgrid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .section{padding:30px 0}
+ .pagehead{padding:32px 0 15px}
+ .bottomnav{
+ display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
+ background:#130d1eF5;border-top:1px solid var(--line);
+ justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));
+ backdrop-filter:blur(15px)
+ }
+ .bottomnav button{background:none;border:0;color:#a99daf;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px}
+ .bottomnav button span{font-size:19px}
+ .bottomnav button.active{color:var(--gold2)}
+ .feature{padding:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="shell topbar">
+  <div class="brand">
+   <div class="brandmark">☽</div>
+   <div>
+    <div class="brandname">ARCANA NOCTIS</div>
+    <div class="brandtag">THE WITCH'S LIBRARY</div>
+   </div>
+  </div>
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <nav class="menu" id="menu">
+   <button class="active" data-page="home" onclick="go('home')">Entrance</button>
+   <button data-page="library" onclick="go('library')">Tarot Library</button>
+   <button data-page="reading" onclick="go('reading')">Reading Room</button>
+   <button data-page="chambers" onclick="go('chambers')">Divination</button>
+   <button data-page="grimoire" onclick="go('grimoire')">Grimoire</button>
+   <button data-page="archives" onclick="go('archives')">Archives</button>
+  </nav>
+ </div>
+</header>
+
+<main class="shell">
+
+<!-- HOME -->
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="moon">☽</div>
+  <div class="eyebrow">ENTER THE REALM BEYOND THE VEIL</div>
+  <h1>Arcana Noctis</h1>
+  <div class="eyebrow">THE WITCH'S LIBRARY</div>
+  <p>Within these ancient walls, every card holds a secret, every symbol tells a story, and every question opens a door to the unknown.</p>
+  <button class="btn" onclick="go('reading')">✧ Enter the Reading Room</button>
+ </div>
+
+ <div class="section">
+  <div class="sectionhead">
+   <div><div class="eyebrow">A MOMENT OF GUIDANCE</div><h2>Today's Arcana</h2></div>
+   <span class="pill">DAILY CARD</span>
+  </div>
+  <div class="feature">
+   <div class="daily-card">
+    <small>ARCANA NOCTIS</small>
+    <div class="symbol" id="dailySymbol">☼</div>
+    <small id="dailyName">THE SUN</small>
+   </div>
+   <div style="max-width:450px">
+    <div class="eyebrow">A MESSAGE FOR TODAY</div>
+    <h2 id="dailyTitle">The Sun — ดวงอาทิตย์</h2>
+    <p id="dailyMeaning" class="muted">แสงสว่าง ความชัดเจน และความหวัง กำลังเปิดทางให้คุณมองเห็นสิ่งต่าง ๆ ตามความเป็นจริง</p>
+    <button class="btn secondary small" onclick="go('library')">Explore this card →</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="sectionhead"><div><div class="eyebrow">EXPLORE THE LIBRARY</div><h2>Choose Your Path</h2></div></div>
+  <div class="grid">
+   <div class="card"><div class="cardicon">✧</div><h3>Tarot Library</h3><p>สำรวจไพ่ทาโรต์ทั้ง 78 ใบ พร้อมความหมายตั้งตรงและกลับหัว</p><button class="btn secondary small" onclick="go('library')">Open Library →</button></div>
+   <div class="card"><div class="cardicon">☽</div><h3>Reading Room</h3><p>เปิดไพ่ด้วยตัวเอง กรอกคำถาม และให้ Oracle ช่วยตีความ</p><button class="btn secondary small" onclick="go('reading')">Begin Reading →</button></div>
+   <div class="card"><div class="cardicon">⌘</div><h3>My Grimoire</h3><p>บันทึกคำทำนายและกลับมาอ่านบันทึกของคุณได้ทุกเมื่อ</p><button class="btn secondary small" onclick="go('grimoire')">View Journal →</button></div>
+  </div>
+ </div>
+ <div class="section">
+  <div class="eyebrow">A NOTE FROM THE LIBRARIAN</div>
+  <h2>Listen to the cards.</h2>
+  <p class="muted">ไพ่เป็นเครื่องมือสำหรับการสำรวจความคิด ความรู้สึก และความเป็นไปได้ ไม่ใช่คำตัดสินที่กำหนดชีวิตของคุณ ทุกคำตอบยังคงเป็นของคุณที่จะเลือกเดินต่อ</p>
+ </div>
+</section>
+
+<!-- LIBRARY -->
+<section class="page" id="library">
+ <div class="pagehead">
+  <div class="eyebrow">THE ANCIENT ARCHIVES</div>
+  <h1>Tarot Library</h1>
+  <p>คลังไพ่ทาโรต์ทั้ง 78 ใบ — Major Arcana และ Minor Arcana</p>
+ </div>
+ <div class="toolbar">
+  <input id="searchCard" placeholder="ค้นหาชื่อไพ่..." oninput="renderLibrary()" style="flex:2;min-width:180px">
+  <select id="filterSuit" onchange="renderLibrary()" style="flex:1;min-width:130px">
+   <option value="all">ไพ่ทั้งหมด</option>
+   <option value="Major">Major Arcana</option>
+   <option value="Wands">Wands</option>
+   <option value="Cups">Cups</option>
+   <option value="Swords">Swords</option>
+   <option value="Pentacles">Pentacles</option>
+  </select>
+ </div>
+ <div id="cardDetail" class="resultblock" style="display:none"></div>
+ <div class="cardgrid" id="libraryGrid"></div>
+</section>
+
+<!-- READING -->
+<section class="page" id="reading">
+ <div class="pagehead">
+  <div class="eyebrow">CONSULT THE ORACLE</div>
+  <h1>Reading Room</h1>
+  <p>มารุสับไพ่และเปิดไพ่ด้วยตัวเอง จากนั้นบันทึกไพ่ที่ได้ลงในห้องนี้</p>
+ </div>
+ <div class="card">
+  <div class="eyebrow">01 — YOUR QUESTION</div>
+  <h2>What do you seek?</h2>
+  <div class="field">
+   <label>คำถามของคุณ</label>
+   <textarea id="question" placeholder="เขียนคำถามที่ต้องการถามไพ่..."></textarea>
+  </div>
+  <div class="grid two">
+   <div class="field">
+    <label>หมวดหมู่</label>
+    <select id="category">
+     <option value="ทั่วไป">General Reading — ภาพรวม</option>
+     <option value="ความรัก">Love & Relationships — ความรัก</option>
+     <option value="การเงิน">Money & Wealth — การเงิน</option>
+     <option value="การงาน">Career & Education — การงานและการเรียน</option>
+     <option value="การค้นหาตัวเอง">Self Discovery — ค้นหาตัวเอง</option>
+     <option value="อนาคต">Future & Destiny — อนาคต</option>
+     <option value="ใช่หรือไม่">Yes / No — ใช่หรือไม่</option>
+    </select>
+   </div>
+   <div class="field">
+    <label>จำนวนไพ่</label>
+    <select id="cardCount" onchange="makeSlots()">
+     <option value="1">1 ใบ — One Card</option>
+     <option value="3" selected>3 ใบ — Past / Present / Future</option>
+     <option value="5">5 ใบ — Five Card Spread</option>
+     <option value="7">7 ใบ — Seven Card Spread</option>
+     <option value="10">10 ใบ — Celtic Cross</option>
+    </select>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="eyebrow">02 — THE DRAWN CARDS</div>
+  <h2>Enter Your Cards</h2>
+  <p class="muted">เลือกไพ่จากคลัง หรือพิมพ์ชื่อไพ่เองได้ พร้อมกำหนดทิศทางไพ่</p>
+  <div id="slots"></div>
+  <button class="btn full" onclick="analyze()">✧ Consult the AI Oracle</button>
+  <p class="muted" style="font-size:11px">หมายเหตุ: ระบบ AI จะเริ่มทำงานเมื่อเชื่อมต่อ Cloudflare Worker แล้ว</p>
+ </div>
+ <div id="readingResult" style="display:none" class="section">
+  <div class="eyebrow">THE ORACLE'S RESPONSE</div>
+  <h2>Your Reading</h2>
+  <div class="resultblock result" id="resultText"></div>
+  <button class="btn secondary" onclick="saveReading()">Save to My Grimoire</button>
+ </div>
+</section>
+
+<!-- CHAMBERS -->
+<section class="page" id="chambers">
+ <div class="pagehead">
+  <div class="eyebrow">THE DIVINATION CHAMBERS</div>
+  <h1>Choose Your Question</h1>
+  <p>แต่ละห้องถูกจัดเตรียมไว้สำหรับคำถามคนละด้านของชีวิต</p>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="cardicon">♡</div><h3>Love & Relationships</h3><p>ความรัก ความสัมพันธ์ คนที่กำลังสนใจ ความรู้สึก และแนวโน้มความสัมพันธ์</p><button class="btn secondary small" onclick="chooseCategory('ความรัก')">Enter Chamber →</button></div>
+  <div class="card"><div class="cardicon">♙</div><h3>Money & Wealth</h3><p>รายรับ รายจ่าย โอกาสทางการเงิน และแนวโน้มความมั่นคง</p><button class="btn secondary small" onclick="chooseCategory('การเงิน')">Enter Chamber →</button></div>
+  <div class="card"><div class="cardicon">⚒</div><h3>Career & Education</h3><p>การเรียน การทำงาน เส้นทางอาชีพ และโอกาสใหม่ ๆ</p><button class="btn secondary small" onclick="chooseCategory('การงาน')">Enter Chamber →</button></div>
+  <div class="card"><div class="cardicon">☾</div><h3>Self Discovery</h3><p>ตัวตน จุดแข็ง จุดอ่อน ความคิด และการเติบโตภายใน</p><button class="btn secondary small" onclick="chooseCategory('การค้นหาตัวเอง')">Enter Chamber →</button></div>
+  <div class="card"><div class="cardicon">✦</div><h3>Future & Destiny</h3><p>แนวโน้มอนาคต การเปลี่ยนแปลง และโอกาสที่อาจเข้ามา</p><button class="btn secondary small" onclick="chooseCategory('อนาคต')">Enter Chamber →</button></div>
+  <div class="card"><div class="cardicon">⚖</div><h3>Yes / No</h3><p>ใช้ไพ่เพื่อสำรวจแนวโน้มของคำถามที่ต้องการคำตอบแบบสั้น</p><button class="btn secondary small" onclick="chooseCategory('ใช่หรือไม่')">Enter Chamber →</button></div>
+ </div>
+</section>
+
+<!-- GRIMOIRE -->
+<section class="page" id="grimoire">
+ <div class="pagehead">
+  <div class="eyebrow">YOUR PERSONAL JOURNAL</div>
+  <h1>My Grimoire</h1>
+  <p>บันทึกการอ่านไพ่ของคุณจะถูกเก็บไว้ในอุปกรณ์เครื่องนี้</p>
+ </div>
+ <div id="historyList"></div>
+</section>
+
+<!-- ARCHIVES -->
+<section class="page" id="archives">
+ <div class="pagehead">
+  <div class="eyebrow">KNOWLEDGE OF THE ARCANA</div>
+  <h1>The Archives</h1>
+  <p>ความรู้พื้นฐานเกี่ยวกับโครงสร้างและสัญลักษณ์ของไพ่ทาโรต์</p>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="cardicon">☼</div><h3>Major Arcana</h3><p>ไพ่ชุดใหญ่ 22 ใบ สื่อถึงบทเรียนสำคัญ การเปลี่ยนผ่าน และเหตุการณ์ที่มีความหมายต่อเส้นทางชีวิต</p></div>
+  <div class="card"><div class="cardicon">✧</div><h3>Minor Arcana</h3><p>ไพ่ชุดเล็ก 56 ใบ สะท้อนสถานการณ์ในชีวิตประจำวัน ความคิด อารมณ์ การกระทำ และทรัพยากร</p></div>
+  <div class="card"><div class="cardicon">🔥</div><h3>Wands — ธาตุไฟ</h3><p>แรงบันดาลใจ ความมุ่งมั่น การเริ่มต้น ความทะเยอทะยาน และพลังในการลงมือทำ</p></div>
+  <div class="card"><div class="cardicon">💧</div><h3>Cups — ธาตุน้ำ</h3><p>ความรู้สึก ความรัก สัญชาตญาณ ความสัมพันธ์ และโลกภายใน</p></div>
+  <div class="card"><div class="cardicon">⚔</div><h3>Swords — ธาตุลม</h3><p>ความคิด การสื่อสาร การตัดสินใจ ความขัดแย้ง และความจริง</p></div>
+  <div class="card"><div class="cardicon">◇</div><h3>Pentacles — ธาตุดิน</h3><p>การเงิน งาน ความมั่นคง สุขภาพกาย และสิ่งที่จับต้องได้</p></div>
+ </div>
+ <div class="section">
+  <h2>Upright & Reversed</h2>
+  <div class="grid two">
+   <div class="card"><h3>↑ Upright — ไพ่ตั้งตรง</h3><p>ความหมายตามพลังหลักของไพ่ อาจแสดงถึงพลังที่กำลังดำเนินไปอย่างชัดเจน</p></div>
+   <div class="card"><h3>↓ Reversed — ไพ่กลับหัว</h3><p>อาจสะท้อนพลังที่ติดขัด ความไม่สมดุล การเก็บกด หรือความหมายอีกด้านหนึ่งของไพ่</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<nav class="bottomnav">
+ <button class="active" data-page="home" onclick="go('home')"><span>☽</span>Home</button>
+ <button data-page="library" onclick="go('library')"><span>✧</span>Library</button>
+ <button data-page="reading" onclick="go('reading')"><span>⌘</span>Reading</button>
+ <button data-page="chambers" onclick="go('chambers')"><span>◇</span>Chambers</button>
+ <button data-page="grimoire" onclick="go('grimoire')"><span>▤</span>Grimoire</button>
+</nav>
+
+<footer>
+ <div class="gold" style="font-family:Cinzel;letter-spacing:3px">ARCANA NOCTIS</div>
+ THE WITCH'S LIBRARY · EST. 2026
+ <p>May the cards illuminate, never imprison, your path.</p>
+</footer>
+
+<script>
+/* --------------------------------
+   ARCANA NOCTIS CONFIGURATION
+--------------------------------- */
+
+// ใส่ URL ของ Cloudflare Worker ที่นี่ภายหลัง
+const WORKER_URL = "";
+
+const major = [
+["The Fool","คนโง่","☼","การเริ่มต้น อิสระ ความกล้า การผจญภัย","ความประมาท ความลังเล การเสี่ยงโดยไม่คิด"],
+["The Magician","นักมายากล","✧","ความสามารถ การลงมือทำ การสร้างโอกาส","การหลอกลวง ขาดความมั่นใจ ใช้ความสามารถผิดทาง"],
+["The High Priestess","มหาปุโรหิตหญิง","☽","สัญชาตญาณ ความลับ ปัญญาภายใน","การปิดกั้นความรู้สึก ความลับที่ไม่ถูกเปิดเผย"],
+["The Empress","จักรพรรดินี","❀","ความอุดมสมบูรณ์ การดูแล ความรัก ความสร้างสรรค์","การพึ่งพิงมากเกินไป ขาดการดูแลตัวเอง"],
+["The Emperor","จักรพรรดิ","♔","อำนาจ ความมั่นคง ระเบียบวินัย","การควบคุมมากเกินไป ความแข็งกระด้าง"],
+["The Hierophant","มหาปุโรหิต","✦","ประเพณี การศึกษา คำแนะนำ ความเชื่อ","การต่อต้านกรอบเดิม ความคิดที่ปิดกั้น"],
+["The Lovers","คู่รัก","♡","ความรัก การเลือก ความสัมพันธ์ที่สอดคล้อง","ความไม่ลงรอย การตัดสินใจผิดพลาด"],
+["The Chariot","รถศึก","⚔","ชัยชนะ ความมุ่งมั่น การควบคุมทิศทาง","ขาดทิศทาง ความใจร้อน"],
+["Strength","พลัง","♌","ความกล้าหาญ ความอดทน ความอ่อนโยนที่เข้มแข็ง","ความไม่มั่นใจ ความกลัว การขาดการควบคุม"],
+["The Hermit","ฤๅษี","☾","การค้นหาตัวเอง ความสงบ ปัญญา","การแยกตัว ความโดดเดี่ยว"],
+["Wheel of Fortune","วงล้อแห่งโชคชะตา","◎","จังหวะชีวิต การเปลี่ยนแปลง โอกาส","ความไม่แน่นอน การต่อต้านการเปลี่ยนแปลง"],
+["Justice","ความยุติธรรม","⚖","ความจริง ความรับผิดชอบ ความสมดุล","ความไม่เป็นธรรม การหลีกเลี่ยงความรับผิดชอบ"],
+["The Hanged Man","ชายถูกแขวน","♧","การหยุดพัก มุมมองใหม่ การเสียสละ","การติดค้าง การฝืนสถานการณ์"],
+["Death","ความตาย","☠","การสิ้นสุดเพื่อเริ่มต้นใหม่ การเปลี่ยนผ่าน","การยึดติด ความกลัวการเปลี่ยนแปลง"],
+["Temperance","การปรับสมดุล","⚗","ความพอดี ความอดทน การประสานสิ่งต่าง ๆ","ความสุดโต่ง ความไม่สมดุล"],
+["The Devil","ปีศาจ","♜","พันธนาการ ความหลงใหล สิ่งยั่วยวน","การปลดปล่อย การตระหนักรู้"],
+["The Tower","หอคอย","⚡","การเปลี่ยนแปลงฉับพลัน ความจริงที่ถูกเปิดเผย","การหลีกเลี่ยงการเปลี่ยนแปลง ความกลัว"],
+["The Star","ดวงดาว","✧","ความหวัง การเยียวยา แรงบันดาลใจ","หมดหวัง ความไม่เชื่อมั่นในตัวเอง"],
+["The Moon","พระจันทร์","☾","ความฝัน สัญชาตญาณ ความไม่ชัดเจน","ความจริงเริ่มปรากฏ การคลายความสับสน"],
+["The Sun","ดวงอาทิตย์","☼","ความสุข ความสำเร็จ ความชัดเจน","ความสุขที่ล่าช้า ความมั่นใจลดลง"],
+["Judgement","การพิพากษา","♢","การตื่นรู้ การทบทวน การเริ่มต้นอีกครั้ง","การปฏิเสธอดีต การตัดสินตัวเอง"],
+["The World","โลก","◎","ความสำเร็จ ความสมบูรณ์ การบรรลุเป้าหมาย","งานไม่จบ การขาดบทสรุป"]
+];
+
+const suits = [
+ {name:"Wands",thai:"ไม้เท้า",symbol:"🔥",theme:"แรงบันดาลใจและการลงมือทำ",cards:[
+ ["Ace","หนึ่งไม้เท้า","การเริ่มต้น ความคิดสร้างสรรค์","พลังเริ่มต้นที่สะดุด"],
+ ["Two","สองไม้เท้า","การวางแผน มองอนาคต","กลัวการเปลี่ยนแปลง"],
+ ["Three","สามไม้เท้า","การขยายโอกาส ความก้าวหน้า","ความล่าช้า แผนไม่ชัดเจน"],
+ ["Four","สี่ไม้เท้า","ความมั่นคง การเฉลิมฉลอง","ความไม่มั่นคงในบ้าน"],
+ ["Five","ห้าไม้เท้า","การแข่งขัน ความขัดแย้ง","หลีกเลี่ยงความขัดแย้ง"],
+ ["Six","หกไม้เท้า","ชัยชนะ การได้รับการยอมรับ","ขาดการยอมรับ ความล้มเหลว"],
+ ["Seven","เจ็ดไม้เท้า","การยืนหยัด ปกป้องจุดยืน","ยอมแพ้ ความเหนื่อยล้า"],
+ ["Eight","แปดไม้เท้า","ความรวดเร็ว ข่าวสาร การเดินทาง","ความล่าช้า การสื่อสารผิดพลาด"],
+ ["Nine","เก้าไม้เท้า","ความอดทน ระมัดระวัง","หมดแรง ตั้งกำแพง"],
+ ["Ten","สิบไม้เท้า","ภาระ ความรับผิดชอบ","ปล่อยภาระ ขอความช่วยเหลือ"],
+ ["Page","เด็กถือไม้เท้า","ข่าวใหม่ ความอยากรู้อยากเห็น","ขาดทิศทาง ข่าวล่าช้า"],
+ ["Knight","อัศวินไม้เท้า","ความกล้า การผจญภัย","หุนหันพลันแล่น"],
+ ["Queen","ราชินีไม้เท้า","เสน่ห์ ความมั่นใจ ความอบอุ่น","อิจฉา ไม่มั่นใจ"],
+ ["King","ราชาไม้เท้า","ภาวะผู้นำ วิสัยทัศน์","ใช้อำนาจเกินขอบเขต"]
+ ]},
+ {name:"Cups",thai:"ถ้วย",symbol:"💧",theme:"อารมณ์และความสัมพันธ์",cards:[
+ ["Ace","หนึ่งถ้วย","ความรักใหม่ ความรู้สึกเต็มเปี่ยม","อารมณ์ถูกปิดกั้น"],
+ ["Two","สองถ้วย","ความสัมพันธ์ การเชื่อมโยง","ความไม่เข้าใจกัน"],
+ ["Three","สามถ้วย","มิตรภาพ การเฉลิมฉลอง","ความสัมพันธ์ซับซ้อน"],
+ ["Four","สี่ถ้วย","ความเบื่อหน่าย การทบทวน","เปิดใจรับโอกาสใหม่"],
+ ["Five","ห้าถ้วย","ความเสียใจ การสูญเสีย","การให้อภัย การฟื้นตัว"],
+ ["Six","หกถ้วย","อดีต ความทรงจำ ความอ่อนโยน","ติดอยู่กับอดีต"],
+ ["Seven","เจ็ดถ้วย","ทางเลือก จินตนาการ","มองเห็นความจริง"],
+ ["Eight","แปดถ้วย","เดินจากสิ่งที่ไม่เติมเต็ม","กลัวการจากลา"],
+ ["Nine","เก้าถ้วย","ความพึงพอใจ ความปรารถนา","ไม่รู้จักพอ"],
+ ["Ten","สิบถ้วย","ความสุขครอบครัว ความสมบูรณ์","ความตึงเครียดในครอบครัว"],
+ ["Page","เด็กถือถ้วย","ข่าวรัก จินตนาการ","อ่อนไหวเกินไป"],
+ ["Knight","อัศวินถ้วย","ความโรแมนติก คำเชื้อเชิญ","คำหวานที่ไม่จริงใจ"],
+ ["Queen","ราชินีถ้วย","ความเข้าอกเข้าใจ สัญชาตญาณ","อารมณ์แปรปรวน"],
+ ["King","ราชาถ้วย","วุฒิภาวะทางอารมณ์","เก็บกด ควบคุมอารมณ์"]
+ ]},
+ {name:"Swords",thai:"ดาบ",symbol:"⚔",theme:"ความคิดและการตัดสินใจ",cards:[
+ ["Ace","หนึ่งดาบ","ความจริง ความชัดเจน","ความสับสน"],
+ ["Two","สองดาบ","ทางตัน การตัดสินใจ","ความจริงที่หลีกเลี่ยงไม่ได้"],
+ ["Three","สามดาบ","ความเสียใจ การอกหัก","การเยียวยา"],
+ ["Four","สี่ดาบ","พักฟื้น ทบทวน","เหนื่อยล้า พักไม่พอ"],
+ ["Five","ห้าดาบ","ความขัดแย้ง การเอาชนะ","การประนีประนอม"],
+ ["Six","หกดาบ","การเดินทาง การเปลี่ยนผ่าน","ติดอยู่กับปัญหา"],
+ ["Seven","เจ็ดดาบ","กลยุทธ์ ความลับ","การเปิดโปง"],
+ ["Eight","แปดดาบ","รู้สึกติดกับ ความกลัว","ปลดปล่อยตัวเอง"],
+ ["Nine","เก้าดาบ","ความกังวล คิดมาก","เริ่มคลายความกังวล"],
+ ["Ten","สิบดาบ","จุดจบอันเจ็บปวด","ฟื้นตัวจากจุดต่ำสุด"],
+ ["Page","เด็กถือดาบ","ข่าวสาร การสังเกต","ข่าวลือ ขาดวุฒิภาวะ"],
+ ["Knight","อัศวินดาบ","ความรวดเร็ว ความเด็ดขาด","ก้าวร้าว หุนหัน"],
+ ["Queen","ราชินีดาบ","ความคิดชัดเจน ความเป็นอิสระ","เย็นชา วิจารณ์รุนแรง"],
+ ["King","ราชาดาบ","เหตุผล ความยุติธรรม","เผด็จการ ใช้เหตุผลกดคนอื่น"]
+ ]},
+ {name:"Pentacles",thai:"เหรียญ",symbol:"◇",theme:"การเงินและความมั่นคง",cards:[
+ ["Ace","หนึ่งเหรียญ","โอกาสทางการเงิน จุดเริ่มต้น","โอกาสที่พลาดไป"],
+ ["Two","สองเหรียญ","บริหารเวลาและเงิน","เสียสมดุล"],
+ ["Three","สามเหรียญ","การทำงานร่วมกัน ทักษะ","ขาดความร่วมมือ"],
+ ["Four","สี่เหรียญ","เก็บออม ความมั่นคง","ยึดติดกับเงิน"],
+ ["Five","ห้าเหรียญ","ความขาดแคลน ความลำบาก","ได้รับความช่วยเหลือ"],
+ ["Six","หกเหรียญ","การให้และรับ ความช่วยเหลือ","ไม่เท่าเทียม"],
+ ["Seven","เจ็ดเหรียญ","รอผลลัพธ์ การลงทุนระยะยาว","ใจร้อน ผลตอบแทนช้า"],
+ ["Eight","แปดเหรียญ","ฝึกฝน ความชำนาญ","ขาดความตั้งใจ"],
+ ["Nine","เก้าเหรียญ","ความสำเร็จ ความเป็นอิสระ","พึ่งพาคนอื่น"],
+ ["Ten","สิบเหรียญ","ความมั่งคั่ง ครอบครัว มรดก","ปัญหาทรัพย์สิน"],
+ ["Page","เด็กถือเหรียญ","โอกาสเรียนรู้ ข่าวดีด้านเงิน","ขาดการวางแผน"],
+ ["Knight","อัศวินเหรียญ","ความสม่ำเสมอ ความรับผิดชอบ","หยุดนิ่ง ทำงานหนักเกินไป"],
+ ["Queen","ราชินีเหรียญ","ความอุดมสมบูรณ์ การดูแล","ละเลยตัวเอง"],
+ ["King","ราชาเหรียญ","ความมั่นคง ความมั่งคั่ง","โลภ ยึดติดวัตถุ"]
+ ]}
+];
+
+let deck=major.map((c,i)=>({
+ name:c[0],thai:c[1],symbol:c[2],suit:"Major",upright:c[3],reversed:c[4],number:i+1
+}));
+suits.forEach(s=>{
+ s.cards.forEach((c,i)=>deck.push({
+ name:c[0]+" of "+s.name,
+ thai:c[1],symbol:s.symbol,suit:s.name,
+ upright:c[2],reversed:c[3],number:i+1
+ }));
+});
+
+const positions={
+ 1:["ภาพรวม"],
+ 3:["อดีต","ปัจจุบัน","อนาคต"],
+ 5:["สถานการณ์","อุปสรรค","สิ่งที่ควรทำ","สิ่งที่ซ่อนอยู่","แนวโน้ม"],
+ 7:["ตัวคุณ","สถานการณ์","สิ่งที่ซ่อนอยู่","อุปสรรค","คำแนะนำ","อิทธิพลภายนอก","แนวโน้ม"],
+ 10:["ตัวคุณ","สถานการณ์","ความคิด","อดีต","สิ่งที่กำลังจะเกิด","อนาคตใกล้","ทัศนคติ","สิ่งแวดล้อม","ความหวังและความกลัว","ผลลัพธ์"]
+};
+
+let currentResult=null;
+
+function go(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ document.querySelector('.mobile-menu').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(page==='library')renderLibrary();
+ if(page==='grimoire')renderHistory();
+}
+function toggleMenu(){document.querySelector('.mobile-menu').classList.toggle('open')}
+
+function renderLibrary(){
+ const q=(document.getElementById('searchCard').value||'').toLowerCase();
+ const suit=document.getElementById('filterSuit').value;
+ const items=deck.filter(c=>(suit==='all'||c.suit===suit)&&
+ (c.name.toLowerCase().includes(q)||c.thai.toLowerCase().includes(q)));
+ document.getElementById('libraryGrid').innerHTML=items.map(c=>`
+ <div class="tarot" onclick="showCard('${safe(c.name)}')">
+ <div class="symbol">${c.symbol}</div>
+ <div class="name">${c.name}</div>
+ <div class="thai">${c.thai}</div>
+ <span class="pill" style="margin-top:8px">${c.suit}</span>
+ </div>`).join('')||'<div class="empty">ไม่พบไพ่ที่ค้นหา</div>';
+}
+function safe(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}
+function showCard(name){
+ const c=deck.find(x=>x.name===name);
+ if(!c)return;
+ const d=document.getElementById('cardDetail');
+ d.style.display='block';
+ d.innerHTML=`<div class="eyebrow">${c.suit} ARCANA</div>
+ <h2>${c.symbol} ${c.name}</h2><p class="muted">${c.thai}</p>
+ <h3>↑ Upright — ตั้งตรง</h3><p>${c.upright}</p>
+ <h3>↓ Reversed — กลับหัว</h3><p>${c.reversed}</p>`;
+ d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function makeSlots(){
+ const n=Number(document.getElementById('cardCount').value);
+ const host=document.getElementById('slots');
+ host.innerHTML=positions[n].map((pos,i)=>`
+ <div class="reading-card">
+ <div class="eyebrow">CARD ${String(i+1).padStart(2,'0')}</div>
+ <h3>${pos}</h3>
+ <div class="field">
+ <label>ชื่อไพ่</label>
+ <input list="tarotOptions" class="cardname" placeholder="ค้นหาหรือพิมพ์ชื่อไพ่..." autocomplete="off">
+ </div>
+ <div class="row">
+ <label style="min-width:50px">ทิศทาง</label>
+ <select class="orientation">
+ <option value="Upright">↑ Upright — ตั้งตรง</option>
+ <option value="Reversed">↓ Reversed — กลับหัว</option>
+ </select>
+ </div>
+ </div>`).join('');
+}
+function chooseCategory(cat){
+ go('reading');
+ document.getElementById('category').value=cat;
+}
+
+async function analyze(){
+ const question=document.getElementById('question').value.trim();
+ if(!question){alert('กรุณาเขียนคำถามก่อนนะคะ');return}
+ const names=[...document.querySelectorAll('.cardname')];
+ const directions=[...document.querySelectorAll('.orientation')];
+ const cards=names.map((el,i)=>{
+  const c=deck.find(x=>x.name.toLowerCase()===el.value.trim().toLowerCase()||x.thai===el.value.trim());
+  return {name:el.value.trim(),orientation:directions[i].value,position:positions[names.length][i],card:c||null};
+ });
+ if(cards.some(c=>!c.name)){alert('กรุณากรอกไพ่ให้ครบทุกตำแหน่ง');return}
+ const result=document.getElementById('readingResult');
+ const output=document.getElementById('resultText');
+ result.style.display='block';
+ output.textContent='กำลังเตรียมคำทำนาย...';
+ result.scrollIntoView({behavior:'smooth'});
+ currentResult={question,category:document.getElementById('category').value,cards,date:new Date().toLocaleString('th-TH')};
+
+ if(!WORKER_URL){
+  output.textContent='ยังไม่ได้เชื่อมต่อ AI Oracle\n\nข้อมูลการเปิดไพ่ของคุณพร้อมแล้ว แต่ต้องตั้งค่า Cloudflare Worker ก่อน จึงจะส่งคำถามไปให้ Gemini วิเคราะห์ได้\n\nคุณสามารถบันทึกการเปิดไพ่ไว้ใน My Grimoire ได้ก่อนค่ะ';
+  return;
+ }
+ try{
+  const response=await fetch(WORKER_URL,{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    question,category:currentResult.category,
+    cards:cards.map(c=>({
+     name:c.name,orientation:c.orientation,position:c.position,
+     upright:c.card?.upright||'',reversed:c.card?.reversed||''
+    }))
+   })
+  });
+  if(!response.ok)throw new Error('Worker response '+response.status);
+  const data=await response.json();
+  output.textContent=data.interpretation||data.text||data.result||'AI ตอบกลับมา แต่ไม่พบข้อความคำทำนาย';
+ }catch(err){
+  output.textContent='ไม่สามารถเชื่อมต่อ AI Oracle ได้ในขณะนี้\n\nรายละเอียด: '+err.message+'\n\nโปรดตรวจสอบ Cloudflare Worker และการตั้งค่า Gemini API';
+ }
+}
+
+function saveReading(){
+ if(!currentResult){alert('ยังไม่มีผลการอ่าน');return}
+ const saved=JSON.parse(localStorage.getItem('arcanaHistory')||'[]');
+ currentResult.interpretation=document.getElementById('resultText').textContent;
+ saved.unshift(currentResult);
+ localStorage.setItem('arcanaHistory',JSON.stringify(saved.slice(0,100)));
+ alert('บันทึกลง My Grimoire แล้ว ✧');
+}
+function renderHistory(){
+ const saved=JSON.parse(localStorage.getItem('arcanaHistory')||'[]');
+ const host=document.getElementById('historyList');
+ if(!saved.length){host.innerHTML='<div class="empty">ยังไม่มีบันทึกการอ่านไพ่<br><br>เมื่อคุณอ่านไพ่และกดบันทึก ผลการอ่านจะปรากฏที่นี่</div>';return}
+ host.innerHTML=saved.map((r,i)=>`
+ <div class="card" style="margin-bottom:15px">
+ <div class="eyebrow">${r.date||''}</div>
+ <h3>${r.category||'Reading'}</h3>
+ <p><b>คำถาม:</b> ${escapeHTML(r.question)}</p>
+ <p class="muted">${r.cards.map(c=>escapeHTML(c.position)+': '+escapeHTML(c.name)+' ('+c.orientation+')').join(' · ')}</p>
+ <details><summary class="gold">อ่านคำทำนาย</summary><div class="resultblock result">${escapeHTML(r.interpretation||'ไม่มีผลคำทำนาย')}</div></details>
+ <button class="btn secondary small" onclick="deleteReading(${i})">Delete Entry</button>
+ </div>`).join('');
+}
+function escapeHTML(s){
+ return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function deleteReading(i){
+ if(!confirm('ต้องการลบบันทึกนี้ใช่ไหม?'))return;
+ const saved=JSON.parse(localStorage.getItem('arcanaHistory')||'[]');
+ saved.splice(i,1);
+ localStorage.setItem('arcanaHistory',JSON.stringify(saved));
+ renderHistory();
+}
+
+function dailyCard(){
+ const d=new Date();
+ const c=deck[(d.getFullYear()*366+d.getMonth()*31+d.getDate())%deck.length];
+ document.getElementById('dailySymbol').textContent=c.symbol;
+ document.getElementById('dailyName').textContent=c.name.toUpperCase();
+ document.getElementById('dailyTitle').textContent=c.name+' — '+c.thai;
+ document.getElementById('dailyMeaning').textContent=c.upright;
+}
+makeSlots();
+renderLibrary();
+dailyCard();
+</script>
+</body>
+</html>
